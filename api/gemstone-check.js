@@ -73,9 +73,6 @@ export default async function handler(req, res) {
       weakest_planet: weakest.planet,
       strength_ratio: weakest.ratio,
       recommendation: GEMSTONE_MAP[weakest.planet],
-      debug_all_planets: Object.fromEntries(
-        Object.entries(shadbala).map(([p, v]) => [p, v.ratio])
-      ),
     });
   } catch (err) {
     console.error(err);
