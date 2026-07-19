@@ -9,8 +9,7 @@ const GEMSTONE_MAP = {
 };
 
 export default async function handler(req, res) {
-  // Allow Shopify domain to call this (CORS)
-  res.setHeader('Access-Control-Allow-Origin', '*'); // tighten to your Shopify domain later
+  res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
@@ -74,6 +73,9 @@ export default async function handler(req, res) {
       weakest_planet: weakest.planet,
       strength_ratio: weakest.ratio,
       recommendation: GEMSTONE_MAP[weakest.planet],
+      debug_all_planets: Object.fromEntries(
+        Object.entries(shadbala).map(([p, v]) => [p, v.ratio])
+      ),
     });
   } catch (err) {
     console.error(err);
